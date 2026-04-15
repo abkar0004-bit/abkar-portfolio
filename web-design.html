@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Design Portfolio - Abkar App</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; color: white; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; padding: 30px 20px; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #00d4ff; text-decoration: none; font-size: 0.9em; }
+        h1 { text-align: center; font-size: 2.5em; margin-bottom: 40px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+        .mockup { background: rgba(255,255,255,0.15); height: 220px; border-radius: 20px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.3em; font-weight: bold; text-align: center; padding: 20px; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+        footer { text-align: center; margin-top: 50px; opacity: 0.8; }
+        footer a { color: #00d4ff; text-decoration: none; }
+        @media (max-width: 600px) { .gallery { grid-template-columns: 1fr; } h1 { font-size: 1.8em; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Back to Portfolio</a>
+        <h1>🎨 Web Design Projects</h1>
+        <div class="gallery">
+            <div class="mockup">Landing Page<br>Startup</div>
+            <div class="mockup">E-commerce<br>Dashboard</div>
+            <div class="mockup">Company<br>Profile</div>
+            <div class="mockup">Portfolio<br>Photographer</div>
+        </div>
+        <footer>
+            <p>Modern, responsive, and user-friendly design.</p>
+            <p style="margin-top: 20px;"><a href="index.html">← Back to Portfolio</a></p>
+        </footer>
+    </div>
+</body>
+</html>

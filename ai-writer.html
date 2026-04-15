@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Writer - Abkar App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #00d4ff;
+            text-decoration: none;
+            font-size: 0.9em;
+            padding: 10px 0;
+        }
+        
+        h1 {
+            text-align: center;
+            font-size: 2.2em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            text-align: center;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+        
+        .demo-box {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 15px;
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 12px;
+            font-size: 1em;
+            font-family: inherit;
+            background: rgba(255,255,255,0.9);
+            color: #333;
+            resize: vertical;
+            margin-bottom: 15px;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #00d4ff;
+        }
+        
+        .btn-generate {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #00d4ff 0%, #00a8cc 100%);
+            color: #1e3c72;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .btn-generate:active {
+            transform: scale(0.98);
+        }
+        
+        .output-box {
+            background: rgba(255,255,255,0.15);
+            padding: 25px;
+            border-radius: 12px;
+            min-height: 150px;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+        
+        .output-box h3 {
+            margin-bottom: 15px;
+            color: #00d4ff;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Kembali ke Portfolio</a>
+        
+        <h1>📝 AI Content Generator</h1>
+        <p class="subtitle">Masukkan topik, AI akan buatkan konten untuk Anda.</p>
+        
+        <div class="demo-box">
+            <textarea id="input-topik" placeholder="Contoh: Tips sukses berjualan online..."></textarea>
+            
+            <button onclick="generateContent()" class="btn-generate">Generate Konten</button>
+            
+            <div class="output-box">
+                <h3>Hasil:</h3>
+                <div id="hasil">Konten akan muncul di sini...</div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Powered by Abkar AI Technology</p>
+            <p style="margin-top: 15px;">
+                <a href="index.html" style="color: #00d4ff;">← Kembali ke Portfolio</a>
+            </p>
+        </footer>
+    </div>
+    
+    <script>
+        function generateContent() {
+            const topik = document.getElementById('input-topik').value.trim();
+            const hasil = document.getElementById('hasil');
+            
+            if(!topik) {
+                alert('Masukkan topik dulu!');
+                return;
+            }
+            
+            hasil.innerHTML = '<em style="opacity: 0.7;">Sedang generate...</em>';
+            
+            setTimeout(() => {
+                hasil.innerHTML = `<strong style="color: #00d4ff;">Topik: ${topik}</strong><br><br>
+                Berikut adalah konten yang dihasilkan AI untuk topik tersebut. 
+                Dalam versi full dengan integrasi GPT-4, ini akan menghasilkan artikel 
+                lengkap yang SEO-friendly, engaging, dan siap publish.<br><br>
+                <em style="opacity: 0.8;">Fitur: Generate blog post, caption social media, 
+                email marketing, product description, dan banyak lagi.</em>`;
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
